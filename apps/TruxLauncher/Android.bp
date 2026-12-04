@@ -7,7 +7,7 @@ android_app {
     certificate: "platform",
     privileged: true,
     system_ext_specific: true,
-    // Varsayılan AAOS launcher'ını imajdan çıkarır
+    // Replaces the default AAOS home app in the image.
     overrides: ["CarLauncher"],
     optimize: {
         enabled: false,

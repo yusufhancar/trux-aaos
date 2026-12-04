@@ -12,7 +12,7 @@ import android.widget.TextView
 
 data class AppEntry(val label: String, val icon: Drawable, val launchIntent: Intent)
 
-/** Cihazdaki başlatılabilir uygulamaları (MAIN + LAUNCHER) listeler. */
+/** Launchable activities (MAIN + LAUNCHER) shown in the home grid. */
 class AppGridAdapter(private val context: Context) : BaseAdapter() {
 
     private var apps: List<AppEntry> = emptyList()

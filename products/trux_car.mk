@@ -1,4 +1,4 @@
-# TruX Car: Cuttlefish araç hedefinden türetilmiş ürün
+# AAOS product based on the Cuttlefish x86_64 auto target.
 $(call inherit-product, device/google/cuttlefish/vsoc_x86_64_only/auto/aosp_cf.mk)
 
 PRODUCT_NAME := trux_car
