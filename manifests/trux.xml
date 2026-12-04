@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- AOSP ağacına bu depoyu vendor/trux olarak ekler.
+     Kullanım: .repo/local_manifests/ altına kopyalayıp `repo sync vendor/trux` -->
+<manifest>
+  <remote name="github" fetch="https://github.com/" />
+  <project name="yusufhancar/trux-aaos" path="vendor/trux" remote="github" revision="main" />
+</manifest>
