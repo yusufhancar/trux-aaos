@@ -1,0 +1,15 @@
+android_app {
+    name: "TruxLauncher",
+    srcs: ["src/**/*.kt"],
+    resource_dirs: ["res"],
+    manifest: "AndroidManifest.xml",
+    platform_apis: true,
+    certificate: "platform",
+    privileged: true,
+    system_ext_specific: true,
+    // Varsayılan AAOS launcher'ını imajdan çıkarır
+    overrides: ["CarLauncher"],
+    optimize: {
+        enabled: false,
+    },
+}

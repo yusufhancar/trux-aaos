@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TruX Launcher</string>
+    <string name="brand">TRUX</string>
+    <string name="speed_unit">km/s</string>
+    <string name="speed_hint">Araç hızı VHAL\'den bir sonraki adımda bağlanacak</string>
+</resources>
