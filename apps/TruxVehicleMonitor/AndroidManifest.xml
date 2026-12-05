@@ -2,12 +2,17 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.trux.vehiclemonitor">
 
+    <uses-permission android:name="android.car.permission.CAR_SPEED" />
+    <uses-permission android:name="android.car.permission.CAR_VENDOR_EXTENSION" />
+
     <!-- Persistent system app: started by the system at boot and restarted if killed. -->
     <application
         android:name=".MonitorApp"
         android:label="TruX Vehicle Monitor"
         android:persistent="true"
         android:directBootAware="true">
+
+        <uses-library android:name="android.car" android:required="true" />
 
         <service
             android:name=".VehicleMonitorService"
