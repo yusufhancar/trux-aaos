@@ -12,4 +12,6 @@ PRODUCT_MODEL := TruX Car (Cuttlefish)
 PRODUCT_MANUFACTURER := TruX
 
 PRODUCT_PACKAGES += \
-    TruxLauncher
+    TruxLauncher \
+    TruxCarServiceOverlay \
+    TruxSystemUIOverlay
