@@ -13,5 +13,6 @@ PRODUCT_MANUFACTURER := TruX
 
 PRODUCT_PACKAGES += \
     TruxLauncher \
+    TruxVehicleMonitor \
     TruxCarServiceOverlay \
     TruxSystemUIOverlay
