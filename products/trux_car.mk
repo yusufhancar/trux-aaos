@@ -1,4 +1,9 @@
 # AAOS product based on the Cuttlefish x86_64 auto target.
+
+# Skip the scalable UI (dewd) layout so TruxLauncher owns HOME.
+# Must be set before inheriting the base product.
+FORCE_SKIP_DEWD_LANDSCAPE_CONFIG := true
+
 $(call inherit-product, device/google/cuttlefish/vsoc_x86_64_only/auto/aosp_cf.mk)
 
 PRODUCT_NAME := trux_car
