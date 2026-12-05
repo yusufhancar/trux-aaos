@@ -1,6 +1,7 @@
 android_app {
     name: "TruxLauncher",
     srcs: ["src/**/*.kt"],
+    libs: ["android.car"],
     resource_dirs: ["res"],
     manifest: "AndroidManifest.xml",
     platform_apis: true,

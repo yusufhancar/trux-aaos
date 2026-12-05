@@ -2,4 +2,5 @@
 <resources>
     <string name="speed_unit">km/s</string>
     <string name="speed_hint">Araç verisi bekleniyor</string>
+    <string name="drive_mode_label">Sürüş modu: %1$s</string>
 </resources>

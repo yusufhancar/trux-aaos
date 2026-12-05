@@ -4,4 +4,5 @@
     <string name="brand">TRUX</string>
     <string name="speed_unit">km/h</string>
     <string name="speed_hint">Waiting for vehicle data</string>
+    <string name="drive_mode_label">Drive mode: %1$s</string>
 </resources>
