@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<permissions>
+    <privapp-permissions package="com.trux.vehiclemonitor">
+        <permission name="android.car.permission.CAR_VENDOR_EXTENSION" />
+    </privapp-permissions>
+    <privapp-permissions package="com.trux.launcher">
+        <permission name="android.car.permission.CAR_VENDOR_EXTENSION" />
+    </privapp-permissions>
+</permissions>

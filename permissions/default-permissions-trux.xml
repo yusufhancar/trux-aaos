@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<exceptions>
+    <exception package="com.trux.vehiclemonitor">
+        <permission name="android.car.permission.CAR_SPEED" fixed="false" />
+    </exception>
+    <exception package="com.trux.launcher">
+        <permission name="android.car.permission.CAR_SPEED" fixed="false" />
+    </exception>
+</exceptions>

@@ -1,0 +1,15 @@
+// Privileged permission allowlist; must live on the same partition as the apps.
+prebuilt_etc {
+    name: "privapp-permissions-trux.xml",
+    src: "privapp-permissions-trux.xml",
+    sub_dir: "permissions",
+    system_ext_specific: true,
+}
+
+// Pre-grants runtime permissions on first boot, so no dialog is needed in the car.
+prebuilt_etc {
+    name: "default-permissions-trux.xml",
+    src: "default-permissions-trux.xml",
+    sub_dir: "default-permissions",
+    system_ext_specific: true,
+}
