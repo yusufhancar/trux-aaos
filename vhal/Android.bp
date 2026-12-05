@@ -1,0 +1,8 @@
+// TRUX_DRIVE_MODE (0x21400101): vendor, global, int32. 0 = ECO, 1 = NORMAL, 2 = SPORT.
+// Installed next to the default VHAL configs read by the Cuttlefish host VHAL server.
+prebuilt_etc_host {
+    name: "TruxVendorProperties_JSON",
+    filename_from_src: true,
+    src: "TruxVendorProperties.json",
+    relative_install_path: "automotive/vhalconfig/",
+}

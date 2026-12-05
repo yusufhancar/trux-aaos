@@ -1,0 +1,15 @@
+{
+    "apiVersion": 2,
+    "properties": [
+        {
+            "property": 557842689,
+            "defaultValue": {
+                "int32Values": [
+                    1
+                ]
+            },
+            "access": "VehiclePropertyAccess::READ_WRITE",
+            "changeMode": "VehiclePropertyChangeMode::ON_CHANGE"
+        }
+    ]
+}
