@@ -16,3 +16,7 @@ PRODUCT_PACKAGES += \
     TruxVehicleMonitor \
     TruxCarServiceOverlay \
     TruxSystemUIOverlay
+
+# Vendor VHAL property config for the Cuttlefish host VHAL server.
+PRODUCT_HOST_PACKAGES += \
+    TruxVendorProperties_JSON
