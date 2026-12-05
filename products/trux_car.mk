@@ -14,6 +14,8 @@ PRODUCT_MANUFACTURER := TruX
 PRODUCT_PACKAGES += \
     TruxLauncher \
     TruxVehicleMonitor \
+    privapp-permissions-trux.xml \
+    default-permissions-trux.xml \
     TruxCarServiceOverlay \
     TruxSystemUIOverlay
 
