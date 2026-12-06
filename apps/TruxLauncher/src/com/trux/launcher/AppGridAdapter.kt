@@ -2,6 +2,7 @@ package com.trux.launcher
 
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.graphics.drawable.Drawable
 import android.view.LayoutInflater
 import android.view.View
@@ -20,7 +21,7 @@ class AppGridAdapter(private val context: Context) : BaseAdapter() {
     fun reload() {
         val pm = context.packageManager
         val query = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
-        apps = pm.queryIntentActivities(query, 0)
+        apps = pm.queryIntentActivities(query, PackageManager.ResolveInfoFlags.of(0))
             .filter { it.activityInfo.packageName != context.packageName }
             .map { ri ->
                 AppEntry(
@@ -43,9 +44,16 @@ class AppGridAdapter(private val context: Context) : BaseAdapter() {
     override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
         val view = convertView
             ?: LayoutInflater.from(context).inflate(R.layout.item_app, parent, false)
+                .also { it.tag = ViewHolder(it) }
+        val holder = view.tag as ViewHolder
         val app = apps[position]
-        view.findViewById<ImageView>(R.id.app_icon).setImageDrawable(app.icon)
-        view.findViewById<TextView>(R.id.app_label).text = app.label
+        holder.icon.setImageDrawable(app.icon)
+        holder.label.text = app.label
         return view
+    }
+
+    private class ViewHolder(view: View) {
+        val icon: ImageView = view.findViewById(R.id.app_icon)
+        val label: TextView = view.findViewById(R.id.app_label)
     }
 }
