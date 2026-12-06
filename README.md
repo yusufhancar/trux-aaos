@@ -13,6 +13,14 @@ What it adds:
 
 All code is in `vendor/trux`. No AOSP file is changed.
 
+## Screenshots
+
+| Live speed and drive mode | Invalid drive mode value |
+|---|---|
+| ![TruxLauncher showing 50 km/h and SPORT](docs/images/launcher-speed-sport.png) | ![TruxLauncher falls back to the waiting text](docs/images/launcher-invalid-mode.png) |
+
+Display 0 on Cuttlefish. Left: speed set to 13.9 m/s and drive mode set to SPORT through the VHAL. Right: drive mode set to an invalid value (7). The card keeps the speed and shows the waiting text again.
+
 ## Why Android 17
 
 In Android 17, AAOS uses **Scalable UI** for its home screen by default. Scalable UI is an XML-based window system for multi-panel car screens. It is CTS-compliant and needs less OEM-specific SystemUI code. I chose the latest release so that the project runs on the current AAOS architecture. For the launcher I used the classic HOME layout to keep it simple (see [Product and HOME](#product-and-home)).
