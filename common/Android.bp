@@ -1,0 +1,11 @@
+// Plain Kotlin, no Android dependency: used by both apps and by the host tests.
+filegroup {
+    name: "trux-vehicle-common-srcs",
+    srcs: ["src/com/trux/vehicle/VehicleSignals.kt"],
+}
+
+// Needs android.car: used only by the apps.
+filegroup {
+    name: "trux-vehicle-car-srcs",
+    srcs: ["src/com/trux/vehicle/VehiclePropertyListener.kt"],
+}

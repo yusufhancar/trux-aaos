@@ -1,59 +1,46 @@
 package com.trux.launcher
 
-import android.car.Car
-import android.car.VehiclePropertyIds
-import android.car.hardware.CarPropertyValue
-import android.car.hardware.property.CarPropertyManager
 import android.content.Context
-import android.os.Handler
-import android.os.Looper
 import android.widget.TextView
+import com.trux.vehicle.DriveMode
+import com.trux.vehicle.SpeedFormat
+import com.trux.vehicle.VehiclePropertyListener
 
+/** Binds vehicle speed and drive mode to the home screen card. Main thread only. */
 class SpeedCardController(
     private val context: Context,
     private val speedView: TextView,
     private val hintView: TextView,
 ) {
-    private val mainHandler = Handler(Looper.getMainLooper())
-    private var car: Car? = null
-    private var propertyManager: CarPropertyManager? = null
-
-    private val callback = object : CarPropertyManager.CarPropertyEventCallback {
-        override fun onChangeEvent(value: CarPropertyValue<*>) {
-            mainHandler.post { render(value) }
-        }
-
-        override fun onErrorEvent(propertyId: Int, areaId: Int) = Unit
-    }
+    private val listener = VehiclePropertyListener(
+        context,
+        TAG,
+        onSpeed = ::showSpeed,
+        onDriveMode = ::showDriveMode,
+    )
 
     fun start() {
-        car = Car.createCar(context, mainHandler, Car.CAR_WAIT_TIMEOUT_DO_NOT_WAIT) { connectedCar, ready ->
-            if (ready) subscribe(connectedCar) else propertyManager = null
-        }
+        listener.start()
     }
 
     fun stop() {
-        propertyManager?.unregisterCallback(callback)
-        propertyManager = null
-        car?.disconnect()
-        car = null
+        listener.stop()
+        // Do not keep showing old values while the screen is not listening.
+        showSpeed(null)
+        showDriveMode(null)
     }
 
-    private fun subscribe(connectedCar: Car) {
-        val manager = connectedCar.getCarManager(Car.PROPERTY_SERVICE) as CarPropertyManager
-        manager.registerCallback(callback, VehiclePropertyIds.PERF_VEHICLE_SPEED, 1f)
-        manager.registerCallback(callback, TRUX_DRIVE_MODE, CarPropertyManager.SENSOR_RATE_ONCHANGE)
-        propertyManager = manager
+    private fun showSpeed(metersPerSecond: Float?) {
+        speedView.text = metersPerSecond?.let(SpeedFormat::toKmh)?.toString() ?: NO_VALUE
     }
 
-    private fun render(value: CarPropertyValue<*>) {
-        when (value.propertyId) {
-            VehiclePropertyIds.PERF_VEHICLE_SPEED ->
-                speedView.text = VehicleFormat.toKmh(value.value as Float).toString()
-            TRUX_DRIVE_MODE ->
-                VehicleFormat.driveModeName(value.value as Int)?.let {
-                    hintView.text = context.getString(R.string.drive_mode_label, it)
-                }
-        }
+    private fun showDriveMode(mode: DriveMode?) {
+        hintView.text = mode?.let { context.getString(R.string.drive_mode_label, it.name) }
+            ?: context.getString(R.string.speed_hint)
+    }
+
+    private companion object {
+        const val TAG = "TruxLauncher"
+        const val NO_VALUE = "--"
     }
 }

@@ -1,10 +1,9 @@
-// Host-side JVM unit tests: no device needed. Run with: atest TruxUnitTests
+// Host-side JVM unit tests: no device needed. Run with: atest TruxUnitTests --host
 java_test_host {
     name: "TruxUnitTests",
     srcs: [
         "src/**/*.kt",
-        ":TruxLauncher-testable-srcs",
-        ":TruxVehicleMonitor-testable-srcs",
+        ":trux-vehicle-common-srcs",
     ],
     static_libs: ["junit"],
     test_suites: ["general-tests"],

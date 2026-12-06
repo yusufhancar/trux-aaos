@@ -1,55 +1,27 @@
 package com.trux.vehiclemonitor
 
 import android.app.Service
-import android.car.Car
-import android.car.VehiclePropertyIds
-import android.car.hardware.CarPropertyValue
-import android.car.hardware.property.CarPropertyManager
 import android.content.Intent
 import android.os.IBinder
 import android.util.Log
+import com.trux.vehicle.DriveMode
+import com.trux.vehicle.VehiclePropertyListener
 
 class VehicleMonitorService : Service() {
 
-    private var car: Car? = null
-    private var propertyManager: CarPropertyManager? = null
+    private lateinit var listener: VehiclePropertyListener
     private var lastSpeed: Float? = null
-
-    private val callback = object : CarPropertyManager.CarPropertyEventCallback {
-        override fun onChangeEvent(value: CarPropertyValue<*>) {
-            when (value.propertyId) {
-                VehiclePropertyIds.PERF_VEHICLE_SPEED -> {
-                    // Continuous property: events arrive at the requested rate even if unchanged.
-                    val speed = value.value as Float
-                    if (speed != lastSpeed) {
-                        lastSpeed = speed
-                        Log.i(MonitorApp.TAG, "Speed: $speed m/s")
-                    }
-                }
-                TRUX_DRIVE_MODE ->
-                    Log.i(MonitorApp.TAG, "Drive mode: ${DriveMode.fromValue(value.value as Int)}")
-            }
-        }
-
-        override fun onErrorEvent(propertyId: Int, areaId: Int) {
-            Log.w(MonitorApp.TAG, "Property error: 0x${Integer.toHexString(propertyId)}")
-        }
-    }
 
     override fun onCreate() {
         super.onCreate()
         Log.i(MonitorApp.TAG, "Monitor service created")
-        car = Car.createCar(this, null, Car.CAR_WAIT_TIMEOUT_WAIT_FOREVER) { connectedCar, ready ->
-            if (ready) subscribe(connectedCar) else propertyManager = null
-        }
-    }
-
-    private fun subscribe(connectedCar: Car) {
-        val manager = connectedCar.getCarManager(Car.PROPERTY_SERVICE) as CarPropertyManager
-        manager.registerCallback(callback, VehiclePropertyIds.PERF_VEHICLE_SPEED, 1f)
-        manager.registerCallback(callback, TRUX_DRIVE_MODE, CarPropertyManager.SENSOR_RATE_ONCHANGE)
-        propertyManager = manager
-        Log.i(MonitorApp.TAG, "Subscribed to speed and drive mode")
+        listener = VehiclePropertyListener(
+            this,
+            MonitorApp.TAG,
+            onSpeed = ::onSpeed,
+            onDriveMode = ::onDriveMode,
+        )
+        listener.start()
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -58,10 +30,20 @@ class VehicleMonitorService : Service() {
     }
 
     override fun onDestroy() {
-        propertyManager?.unregisterCallback(callback)
-        car?.disconnect()
+        listener.stop()
         super.onDestroy()
     }
 
     override fun onBind(intent: Intent?): IBinder? = null
+
+    private fun onSpeed(speed: Float?) {
+        // Continuous property: events arrive at the sample rate even if the value is unchanged.
+        if (speed == lastSpeed) return
+        lastSpeed = speed
+        Log.i(MonitorApp.TAG, if (speed == null) "Speed: unavailable" else "Speed: $speed m/s")
+    }
+
+    private fun onDriveMode(mode: DriveMode?) {
+        Log.i(MonitorApp.TAG, "Drive mode: ${mode ?: "unavailable"}")
+    }
 }

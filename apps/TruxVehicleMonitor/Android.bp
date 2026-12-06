@@ -1,6 +1,10 @@
 android_app {
     name: "TruxVehicleMonitor",
-    srcs: ["src/**/*.kt"],
+    srcs: [
+        "src/**/*.kt",
+        ":trux-vehicle-common-srcs",
+        ":trux-vehicle-car-srcs",
+    ],
     libs: ["android.car"],
     platform_apis: true,
     certificate: "platform",
@@ -9,10 +13,4 @@ android_app {
     optimize: {
         enabled: false,
     },
-}
-
-// Pure Kotlin sources shared with the host unit tests.
-filegroup {
-    name: "TruxVehicleMonitor-testable-srcs",
-    srcs: ["src/com/trux/vehiclemonitor/DriveMode.kt"],
 }
