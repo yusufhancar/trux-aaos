@@ -14,3 +14,9 @@ android_app {
         enabled: false,
     },
 }
+
+// Pure Kotlin sources shared with the host unit tests.
+filegroup {
+    name: "TruxLauncher-testable-srcs",
+    srcs: ["src/com/trux/launcher/VehicleFormat.kt"],
+}
